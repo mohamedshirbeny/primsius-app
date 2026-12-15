@@ -22,7 +22,7 @@
   const definitions = {
     gemini: {
       id: "gemini", shortLabel: "Gemini", label: "Gemini API", keyName: "GEMINI_API_KEY",
-      defaultModel: "gemini-flash-lite-latest", modelLabel: "Gemini Flash-Lite (latest)", catalogMode: "dynamic",
+      defaultModel: "gemini-2.5-pro", modelLabel: "Gemini 2.5 Pro", catalogMode: "dynamic",
       capabilities: { text: true, imageInput: true, streaming: true, nativeToolCalls: true, structuredOutput: "json_schema", structuredOutputModes: ["json_schema"], temperature: true },
     },
     openai: {
