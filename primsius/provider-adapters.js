@@ -14,7 +14,7 @@ const PROVIDERS = Object.freeze(Object.fromEntries(PROVIDER_IDS.map((id) => [id,
   ...ProviderConfig.PROVIDERS[id],
   ...PROVIDER_TRANSPORTS[id],
 })])));
-const API_TIMEOUT_MS = 45_000;
+const API_TIMEOUT_MS = 120_000;
 
 function resolveProvider(id, env = process.env) {
   const definition = PROVIDERS[id];
