@@ -438,7 +438,11 @@ async function callProvider(id, options = {}) {
     body: JSON.stringify(request.body),
     signal,
   });
-  if (!response.ok) throw safeProviderError(request.provider, response.status);
+  if (!response.ok) {
+    const providerError = safeProviderError(request.provider, response.status);
+    providerError.message = `${providerError.message} [HTTP ${response.status}]`;
+    throw providerError;
+  }
   const preserveText = (options.structuredOutput != null && options.structuredOutput !== "off") || options.outputMode === "json";
   if (request.stream) return consumeSse(id, response, { onTextDelta: options.onTextDelta, preserveText });
   const data = await readProviderJson(response, options.maxResponseBytes);
