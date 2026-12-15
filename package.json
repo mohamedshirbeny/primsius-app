@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.20.0",
   "scripts": {
-    "start": "node primsius/server.js"
+    "start": "node primsius/proxy.js"
   },
   "engines": {
     "node": ">=20"
