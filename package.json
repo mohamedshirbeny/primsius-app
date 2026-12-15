@@ -1,0 +1,11 @@
+{
+  "name": "primsius-app",
+  "private": true,
+  "version": "2.20.0",
+  "scripts": {
+    "start": "node primsius/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
