@@ -1,0 +1,90 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing material never lives in the repository. Point the build at a
+// keystore you created yourself, either through Gradle properties in
+// ~/.gradle/gradle.properties or through environment variables:
+//
+//   primsiusKeystoreFile / PRIMSIUS_KEYSTORE_FILE
+//   primsiusKeystorePassword / PRIMSIUS_KEYSTORE_PASSWORD
+//   primsiusKeyAlias / PRIMSIUS_KEY_ALIAS
+//   primsiusKeyPassword / PRIMSIUS_KEY_PASSWORD
+//
+// Without them `assembleRelease` still runs and writes an unsigned APK; it just
+// cannot be installed. The debug signing key is never used for a release build.
+def signingValue = { String propertyName, String envName ->
+    def fromEnv = System.getenv(envName)
+    if (fromEnv) return fromEnv
+    def fromProperty = project.findProperty(propertyName)
+    return fromProperty ? fromProperty.toString() : null
+}
+def releaseKeystoreFile = signingValue("primsiusKeystoreFile", "PRIMSIUS_KEYSTORE_FILE")
+def releaseKeystorePassword = signingValue("primsiusKeystorePassword", "PRIMSIUS_KEYSTORE_PASSWORD")
+def releaseKeyAlias = signingValue("primsiusKeyAlias", "PRIMSIUS_KEY_ALIAS")
+def releaseKeyPassword = signingValue("primsiusKeyPassword", "PRIMSIUS_KEY_PASSWORD")
+def hasReleaseSigning = releaseKeystoreFile && releaseKeystorePassword && releaseKeyAlias && releaseKeyPassword
+
+android {
+    namespace 'com.primsius.companion'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.primsius.companion'
+        minSdk 23
+        targetSdk 34
+        versionCode 2
+        versionName '0.2.0'
+        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile file(releaseKeystoreFile)
+                storePassword releaseKeystorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        // The 2.12.0 APK shipped debuggable, which lets any process with adb
+        // access attach a debugger and read the app's memory, including the
+        // paired session. Nothing here is meant to be debugged on a real phone,
+        // so both build types are non-debuggable.
+        debug {
+            debuggable false
+            // src/debug/ carries a network security config that trusts
+            // user-installed CAs so a self-signed test certificate works on a lab
+            // network. This variant is for testing only; the release build does
+            // not trust user CAs.
+        }
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

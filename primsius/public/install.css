@@ -1,0 +1,22 @@
+/* The install page has to be readable before the phone trusts this host, so it
+   carries its own styles and no dependency on the app's stylesheet. */
+:root { --paper: #f6f4ee; --surface: #fffefa; --ink: #172d2a; --muted: #7e8982; --line: #e4e0d6; --teal: #164b43; --teal-soft: #eaf2ee; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.8; }
+.shell { width: min(620px, 100%); margin: 0 auto; padding: 26px 18px 60px; display: flex; flex-direction: column; gap: 16px; }
+.mark { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: var(--teal); color: #fff; }
+.mark svg { width: 26px; height: 26px; }
+h1 { font-size: 21px; margin: 0; }
+.lede { margin: 0; color: #5c6a64; font-size: 13.5px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.card h2 { margin: 0; font-size: 14px; color: var(--teal); }
+ol { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+li b { font-weight: 700; }
+.path { display: block; margin-top: 4px; color: #4b5a53; font-size: 12.5px; background: var(--teal-soft); border-radius: 9px; padding: 7px 9px; }
+.btn { display: inline-block; text-align: center; text-decoration: none; border-radius: 13px; padding: 12px 18px; font-size: 14px; font-weight: 700; }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-ghost { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+.warn { background: #fdf1ea; border: 1px solid #e6c9bd; color: #8a4630; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; }
+code { direction: ltr; unicode-bidi: isolate; background: var(--teal-soft); border-radius: 6px; padding: 1px 5px; font-size: 12px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }

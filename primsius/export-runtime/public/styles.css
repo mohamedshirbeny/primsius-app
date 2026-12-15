@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; color: #172b3b; background: #f2f6f8; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 10% 0%, #e4f4ee 0, transparent 35rem), #f2f6f8; }
+.app-shell { width: min(1180px, calc(100% - 32px)); margin: 28px auto; }
+.app-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 24px; border: 1px solid #dce7e9; border-radius: 20px; background: rgba(255,255,255,.94); box-shadow: 0 12px 38px rgba(27,62,72,.07); }
+.app-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: #176c5c; color: white; font-weight: 800; font-size: 23px; }
+.eyebrow { margin: 0 0 3px; color: #67818a; font-size: 12px; }
+h1 { margin: 0; font-size: clamp(19px, 3vw, 26px); line-height: 1.35; overflow-wrap: anywhere; }
+.local-badge { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid #d7ece2; border-radius: 999px; background: #f0faf4; color: #266d4d; white-space: nowrap; font-size: 13px; }
+.local-badge span { width: 8px; height: 8px; border-radius: 50%; background: #35a36c; box-shadow: 0 0 0 4px #d9f1e3; }
+.security-note { display: flex; gap: 12px; align-items: baseline; margin: 16px 0 9px; padding: 12px 16px; border-inline-start: 4px solid #25866e; border-radius: 10px; background: #e9f6f1; color: #355e54; font-size: 13px; line-height: 1.65; }
+.security-note strong { flex: 0 0 auto; color: #176c5c; }
+.runtime-status { min-height: 20px; margin: 10px 2px; color: #687e86; font-size: 12px; }
+.runtime-status.error { color: #a32626; }
+#app-frame { display: block; width: 100%; min-height: min(76vh, 850px); border: 1px solid #dce7e9; border-radius: 18px; background: white; box-shadow: 0 16px 46px rgba(27,62,72,.08); }
+footer { padding: 15px 3px 24px; color: #768991; text-align: center; font-size: 12px; }
+@media (max-width: 650px) {
+  .app-shell { width: min(100% - 18px, 1180px); margin: 9px auto; }
+  .app-header { align-items: flex-start; padding: 14px; border-radius: 15px; }
+  .brand-mark { width: 40px; height: 40px; border-radius: 12px; }
+  .local-badge { margin-top: 2px; padding: 7px 9px; font-size: 11px; }
+  .security-note { display: block; padding: 10px 12px; }
+  .security-note strong { display: block; margin-bottom: 2px; }
+  #app-frame { min-height: 78vh; border-radius: 12px; }
+}

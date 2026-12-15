@@ -1,0 +1,227 @@
+{
+"ء": {
+"isolated": 65152,
+"dual": false
+},
+"آ": {
+"isolated": 65153,
+"final": 65154,
+"dual": false
+},
+"أ": {
+"isolated": 65155,
+"final": 65156,
+"dual": false
+},
+"ؤ": {
+"isolated": 65157,
+"final": 65158,
+"dual": false
+},
+"إ": {
+"isolated": 65159,
+"final": 65160,
+"dual": false
+},
+"ئ": {
+"isolated": 65161,
+"final": 65162,
+"initial": 65163,
+"medial": 65164,
+"dual": true
+},
+"ا": {
+"isolated": 65165,
+"final": 65166,
+"dual": false
+},
+"ب": {
+"isolated": 65167,
+"final": 65168,
+"initial": 65169,
+"medial": 65170,
+"dual": true
+},
+"ة": {
+"isolated": 65171,
+"final": 65172,
+"dual": false
+},
+"ت": {
+"isolated": 65173,
+"final": 65174,
+"initial": 65175,
+"medial": 65176,
+"dual": true
+},
+"ث": {
+"isolated": 65177,
+"final": 65178,
+"initial": 65179,
+"medial": 65180,
+"dual": true
+},
+"ج": {
+"isolated": 65181,
+"final": 65182,
+"initial": 65183,
+"medial": 65184,
+"dual": true
+},
+"ح": {
+"isolated": 65185,
+"final": 65186,
+"initial": 65187,
+"medial": 65188,
+"dual": true
+},
+"خ": {
+"isolated": 65189,
+"final": 65190,
+"initial": 65191,
+"medial": 65192,
+"dual": true
+},
+"د": {
+"isolated": 65193,
+"final": 65194,
+"dual": false
+},
+"ذ": {
+"isolated": 65195,
+"final": 65196,
+"dual": false
+},
+"ر": {
+"isolated": 65197,
+"final": 65198,
+"dual": false
+},
+"ز": {
+"isolated": 65199,
+"final": 65200,
+"dual": false
+},
+"س": {
+"isolated": 65201,
+"final": 65202,
+"initial": 65203,
+"medial": 65204,
+"dual": true
+},
+"ش": {
+"isolated": 65205,
+"final": 65206,
+"initial": 65207,
+"medial": 65208,
+"dual": true
+},
+"ص": {
+"isolated": 65209,
+"final": 65210,
+"initial": 65211,
+"medial": 65212,
+"dual": true
+},
+"ض": {
+"isolated": 65213,
+"final": 65214,
+"initial": 65215,
+"medial": 65216,
+"dual": true
+},
+"ط": {
+"isolated": 65217,
+"final": 65218,
+"initial": 65219,
+"medial": 65220,
+"dual": true
+},
+"ظ": {
+"isolated": 65221,
+"final": 65222,
+"initial": 65223,
+"medial": 65224,
+"dual": true
+},
+"ع": {
+"isolated": 65225,
+"final": 65226,
+"initial": 65227,
+"medial": 65228,
+"dual": true
+},
+"غ": {
+"isolated": 65229,
+"final": 65230,
+"initial": 65231,
+"medial": 65232,
+"dual": true
+},
+"ف": {
+"isolated": 65233,
+"final": 65234,
+"initial": 65235,
+"medial": 65236,
+"dual": true
+},
+"ق": {
+"isolated": 65237,
+"final": 65238,
+"initial": 65239,
+"medial": 65240,
+"dual": true
+},
+"ك": {
+"isolated": 65241,
+"final": 65242,
+"initial": 65243,
+"medial": 65244,
+"dual": true
+},
+"ل": {
+"isolated": 65245,
+"final": 65246,
+"initial": 65247,
+"medial": 65248,
+"dual": true
+},
+"م": {
+"isolated": 65249,
+"final": 65250,
+"initial": 65251,
+"medial": 65252,
+"dual": true
+},
+"ن": {
+"isolated": 65253,
+"final": 65254,
+"initial": 65255,
+"medial": 65256,
+"dual": true
+},
+"ه": {
+"isolated": 65257,
+"final": 65258,
+"initial": 65259,
+"medial": 65260,
+"dual": true
+},
+"و": {
+"isolated": 65261,
+"final": 65262,
+"dual": false
+},
+"ى": {
+"isolated": 65263,
+"final": 65264,
+"dual": false
+},
+"ي": {
+"isolated": 65265,
+"final": 65266,
+"initial": 65267,
+"medial": 65268,
+"dual": true
+}
+}

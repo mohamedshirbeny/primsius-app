@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>اقتران الهاتف — Primsius</title>
+  <link rel="stylesheet" href="/pair.css">
+  <script src="/pair.js" defer></script>
+</head>
+<body>
+  <main class="pair-card">
+    <div class="brand-mark" aria-hidden="true">P</div>
+    <p class="eyebrow">اتصال آمن عبر HTTPS</p>
+    <h1>اقترن بـ Primsius</h1>
+    <p class="intro">أدخل الرمز الذي يظهر مرة واحدة في نافذة تشغيل Primsius على الكمبيوتر. ينتهي الرمز بعد 5 دقائق ويُستخدم لمتصفح واحد فقط.</p>
+    <form id="pair-form">
+      <label for="device-name">اسم هذا الجهاز</label>
+      <input id="device-name" name="deviceName" maxlength="48" autocomplete="nickname" value="هاتف" required>
+      <label for="pair-code">رمز الاقتران</label>
+      <input id="pair-code" name="code" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" minlength="16" maxlength="19" placeholder="ABCD-EF12-3456-7890" required>
+      <button type="submit">اقتران هذا الجهاز</button>
+      <p id="pair-message" class="message" role="status" aria-live="polite"></p>
+    </form>
+    <div class="security-note"><strong>صلاحياتك تظل بيدك</strong><span>الاقتران لا يفعّل التحكم. كل قراءة أو تعديل أو لقطة شاشة أو إدخال على الكمبيوتر أو Android يظل خاضعًا للصلاحيات والموافقة المنفصلة.</span></div>
+  </main>
+</body>
+</html>

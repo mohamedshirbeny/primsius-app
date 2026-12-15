@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Primsius">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="description" content="مجلس المستشارين — قرار واحد، عدسات متعددة، ومصدر لكل مبدأ">
+  <title>Primsius — مجلس المستشارين</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/board.css">
+</head>
+<body class="board-body">
+  <main class="board-shell" id="board">
+    <header class="board-head">
+      <a class="board-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 8l8-5 8 5M6 21h12"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Primsius</span>
+          <span class="brand-tagline">مجلس المستشارين</span>
+        </span>
+      </a>
+      <p class="board-lede">قرار واحد يُعرض على عدسات موثقة. كل مستشار يقول ما يراه من عدسته، أو يقول إن القرار خارجها.</p>
+      <p class="board-counts" id="board-counts">…</p>
+    </header>
+
+    <section class="board-card" aria-labelledby="panel-title">
+      <h2 class="board-card-title" id="panel-title">١. من يجلس؟</h2>
+      <div class="panel-grid" id="panel-grid" role="group" aria-label="اختيار اللجنة"></div>
+      <p class="board-hint" id="panel-hint">التخصص الواحد يجلس وحده افتراضيًا. «الجميع» يدعو كل المقاعد.</p>
+    </section>
+
+    <section class="board-card" aria-labelledby="decision-title">
+      <h2 class="board-card-title" id="decision-title">٢. ما القرار؟</h2>
+      <label class="board-label" for="decision">اكتب القرار بجملة واحدة</label>
+      <textarea id="decision" class="board-input" rows="3" placeholder="مثال: هل أبدأ اختبار ٥٠٠ عبوة الآن أم أنتظر؟"></textarea>
+      <div class="example-row" id="examples"></div>
+      <div class="board-actions">
+        <button class="board-primary" id="run" type="button">اعرض القرار على المجلس</button>
+        <button class="board-ghost" id="download" type="button" disabled>نزّل التقرير PDF</button>
+      </div>
+      <p class="board-status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="board-results" id="results" hidden></section>
+
+    <section class="board-card board-empty" aria-labelledby="empty-title">
+      <h2 class="board-card-title" id="empty-title">مقاعد خالية</h2>
+      <p class="board-hint">المقعد الذي لا يقوم على مصدر قُرئ يبقى فارغًا ويقول السبب، ولا يُملأ من الذاكرة.</p>
+      <ul class="empty-list" id="empty-seats"></ul>
+    </section>
+  </main>
+  <script src="/board.js" defer></script>
+  <script src="/pwa.js" defer></script>
+</body>
+</html>

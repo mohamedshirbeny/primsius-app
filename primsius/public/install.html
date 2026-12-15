@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164b43">
+  <title>Primsius — تثبيت التطبيق على الهاتف</title>
+  <link rel="stylesheet" href="/install.css">
+</head>
+<body>
+  <main class="shell">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>
+    </span>
+    <h1>تثبيت Primsius على الهاتف</h1>
+    <p class="lede">Chrome لا يثبّت تطبيقًا من عنوان <code>http</code> على الشبكة المحلية. لذلك هذا الحاسوب يخدم الموقع بـ <code>https</code> بشهادة صنعها بنفسه، والهاتف يحتاج أن يثق بها مرة واحدة.</p>
+
+    <section class="card">
+      <h2>١. نزّل الشهادة</h2>
+      <p class="note">الشهادة ملف صغير اسمه <code>primsius-ca.crt</code>. صنعه هذا الحاسوب ولا يُرسل إلى أي جهة. سيجده الهاتف في «التنزيلات».</p>
+      <a class="btn btn-primary" href="/ca.crt">نزّل شهادة هذا الحاسوب</a>
+    </section>
+
+    <section class="card">
+      <h2>٢. ثبّتها على أندرويد (مرة واحدة)</h2>
+      <ol>
+        <li>افتح <b>الإعدادات</b>.
+          <span class="path">الإعدادات → الأمان والخصوصية → خيارات أمان أخرى → التشفير وبيانات الاعتماد → تثبيت شهادة → شهادة CA</span>
+        </li>
+        <li>سيظهر تحذير النظام. اضغط <b>«تثبيت على أي حال»</b>.
+          <span class="path">تثبيت على أي حال → اختر <code>primsius-ca.crt</code> من التنزيلات</span>
+        </li>
+        <li>على أندرويد ١٣ وأقدم يكون المسار: <b>الإعدادات → الأمان → التشفير وبيانات الاعتماد → تثبيت من التخزين → شهادة CA</b>.</li>
+        <li>أغلق Chrome تمامًا من قائمة التطبيقات المفتوحة، ثم افتحه من جديد.</li>
+      </ol>
+      <p class="warn">قد يقول أندرويد إن «شبكتك قد تكون مراقَبة». هذا طبيعي لأي شهادة يثبتها المستخدم، ومعناه أن جهازًا واحدًا في شبكتك يقدّم شهادة بنفسه: هذا الحاسوب.</p>
+    </section>
+
+    <section class="card">
+      <h2>٣. افتح التطبيق</h2>
+      <p class="note">العنوان الحالي: <code id="host">—</code>. يجب أن يفتح بلا تحذير أمان. إن ظهر التحذير فالشهادة لم تُثبَّت بعد؛ أعد الخطوة ٢.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="/app.html">افتح Primsius</a>
+        <a class="btn btn-ghost" href="/pwa-check.html">افحص جاهزية التثبيت</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>٤. أضفه إلى الشاشة الرئيسية</h2>
+      <ol>
+        <li>من داخل التطبيق، اضغط قائمة Chrome <b>⋮</b>.</li>
+        <li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+        <li>بعد التثبيت يفتح من الأيقونة بلا شريط عنوان، ويظهر شعار Primsius على الشاشة.</li>
+      </ol>
+      <p class="note">إن لم يظهر خيار التثبيت: تأكد أن العنوان يبدأ بـ <code>https</code> وبلا تحذير، ثم أعد تحميل الصفحة مرة واحدة.</p>
+      <p class="note">على iPhone يكون المسار: Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية». هذه الصفحة تشرح أندرويد لأن الشهادة تُثبَّت من إعدادات النظام.</p>
+    </section>
+
+    <p class="note">البيانات كلها على الحاسوب. الهاتف يعرض الواجهة فقط، وإن كان الحاسوب مغلقًا يقول التطبيق ذلك بوضوح بدل أن يعرض شاشة فارغة.</p>
+  </main>
+  <script src="/install.js" defer></script>
+</body>
+</html>

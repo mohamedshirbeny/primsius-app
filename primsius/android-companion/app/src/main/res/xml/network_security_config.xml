@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release trust model (this file is the main source set, so it is what ships):
+
+  - Cleartext HTTP is refused everywhere, so the pairing code, the session
+    cookie and every tap/text payload only travel over TLS.
+  - Only the platform (system) trust store is used. A certificate the user
+    installed, or one an app or a managed profile added, is not accepted here.
+    That is the difference from 2.12.0, whose config trusted user CAs in the
+    same APK it handed to the phone: anyone able to install a CA on the device
+    could have read or rewritten the paired session.
+
+  Consequence, stated plainly: a self-signed certificate on the Primsius host
+  will NOT be accepted by a release build. Use a certificate from a public CA
+  for a name the phone can resolve, or build the debug variant
+  (src/debug/res/xml/network_security_config.xml), which trusts user CAs and is
+  meant for lab testing only.
+
+  Certificate pinning is not implemented. If you need it, pin the host's
+  certificate in this file with <pin-set> and ship a new build whenever the
+  host certificate is renewed; an unpinned release build trusts any certificate
+  that chains to a system CA for the host it connects to.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

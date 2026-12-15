@@ -1,0 +1,13 @@
+{
+  "name": "primsius",
+  "version": "2.20.0",
+  "private": true,
+  "description": "مساعد Primsius العربي مع مزامنة مشفرة للمحادثات والمشاريع والذاكرة بين الأجهزة المقترنة",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node run-tests.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

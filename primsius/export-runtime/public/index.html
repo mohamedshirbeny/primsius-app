@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>تطبيق محلي</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/runtime.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="app-brand"><span class="brand-mark" aria-hidden="true">P</span><div><p class="eyebrow">تطبيق محلي مستقل</p><h1 id="project-name">جارٍ تحميل التطبيق…</h1></div></div>
+      <span class="local-badge"><span aria-hidden="true"></span> يعمل على هذا الجهاز</span>
+    </header>
+    <section class="security-note" aria-label="معلومات الأمان">
+      <strong>قاعدة بيانات محلية محمية</strong>
+      <span>الواجهة معزولة عن بيانات المتصفح، ولا تصل للشبكة مباشرة. ستطلب عمليات الإضافة والتعديل والحذف تأكيدك.</span>
+    </section>
+    <p class="runtime-status" id="runtime-status" role="status" aria-live="polite">جارٍ تشغيل التطبيق…</p>
+    <iframe id="app-frame" title="التطبيق داخل معاينة معزولة" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+    <footer>تُحفظ البيانات على هذا الكمبيوتر. أوقف الخادم من الطرفية لإغلاق التطبيق.</footer>
+  </main>
+</body>
+</html>

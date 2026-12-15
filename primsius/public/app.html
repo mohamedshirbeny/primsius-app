@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164b43">
+  <meta name="description" content="بريميسيوس: المكتب والأقسام، المجلس، والمشاريع في تطبيق واحد يعمل من حاسوبك.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Primsius">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <title>Primsius — بريميسيوس</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/office.css">
+  <link rel="stylesheet" href="/board.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="app-body office-body">
+  <header class="app-bar">
+    <a class="app-brand" href="#/office">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>
+      </span>
+      <span>
+        <span class="app-brand-name">Primsius</span>
+        <span class="app-brand-sub">يعمل من حاسوبك</span>
+      </span>
+    </a>
+    <span class="app-conn" id="app-conn">جارٍ التحقق…</span>
+  </header>
+
+  <nav class="app-nav" aria-label="أقسام التطبيق">
+    <a href="#/office" data-nav="office">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>
+      <span>المكتب</span>
+    </a>
+    <a href="#/board" data-nav="board">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 8l8-5 8 5M6 21h12"/></svg>
+      <span>المجلس</span>
+    </a>
+    <a href="#/project" data-nav="project">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6l2 2h8v12H4z"/></svg>
+      <span>المشاريع</span>
+    </a>
+  </nav>
+
+  <main class="app-main">
+    <section class="app-view" id="view-office" data-view="office" hidden>
+      <section class="office-card" aria-labelledby="office-lede">
+        <h1 class="office-card-title" id="office-lede">المكتب الافتراضي</h1>
+        <p class="office-hint">أقسام المكتب، ومستشارو كل قسم، ومشاريعك. المدير أنت: تختار من يجلس، وتضع القرار، وتقرأ ما يعود.</p>
+        <p class="office-counts" id="office-counts">…</p>
+      </section>
+
+      <section class="office-card" aria-labelledby="projects-title">
+        <h2 class="office-card-title" id="projects-title">المشاريع</h2>
+        <p class="office-hint">اضغط مشروعًا لتفتح قسمه: وقائعه، وأدواته، والقرارات التي أُخذت بشأنه.</p>
+        <div class="project-strip" id="project-strip"></div>
+        <div class="project-facts" id="project-facts" hidden></div>
+      </section>
+
+      <section class="office-card" aria-labelledby="depts-title">
+        <h2 class="office-card-title" id="depts-title">الأقسام</h2>
+        <p class="office-hint">اضغط قسمًا لترى موظفيه. المقاعد الخالية تظهر كخالية، ولا تُملأ.</p>
+        <p class="office-hint office-note">مقعدان يجلسان في قسمين معًا (Hormozi وVaynerchuk)، فيظهران في قسميهما؛ لذلك مجموع أعداد الأقسام أكبر من عدد الموظفين.</p>
+        <div class="dept-grid" id="dept-grid"></div>
+      </section>
+
+      <section class="office-card" id="dept-detail" aria-labelledby="dept-detail-title" hidden>
+        <h2 class="office-card-title" id="dept-detail-title"></h2>
+        <div class="staff-grid" id="staff-grid"></div>
+      </section>
+
+      <section class="office-card" aria-labelledby="meeting-title">
+        <h2 class="office-card-title" id="meeting-title">اجتماع</h2>
+        <p class="office-hint">اختر قسمًا أو أكثر، واكتب القرار. هذا هو مسار المجلس نفسه.</p>
+        <div class="meeting-picks" id="meeting-picks"></div>
+        <label class="office-label" for="meeting-decision">القرار</label>
+        <textarea id="meeting-decision" class="office-input" rows="3" placeholder="مثال: هل أبدأ اختبار ٥٠٠ عبوة لـ Dr. Shark الآن؟"></textarea>
+        <div class="meeting-row">
+          <label class="office-label" for="meeting-project">المشروع (اختياري)</label>
+          <select id="meeting-project" class="office-select"><option value="">بلا مشروع</option></select>
+        </div>
+        <div class="office-actions">
+          <button class="office-primary" id="meeting-run" type="button">اعقد الاجتماع</button>
+          <button class="office-ghost" id="meeting-pdf" type="button" disabled>نزّل المحضر PDF</button>
+        </div>
+        <p class="office-status" id="office-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="office-results" id="office-results" hidden></section>
+
+      <section class="office-card" aria-labelledby="empty-title">
+        <h2 class="office-card-title" id="empty-title">مقاعد خالية</h2>
+        <ul class="empty-list" id="empty-seats"></ul>
+      </section>
+    </section>
+
+    <section class="app-view" id="view-board" data-view="board" hidden>
+      <section class="board-card">
+        <h1 class="board-card-title">مجلس المستشارين</h1>
+        <p class="board-hint">قرار واحد يُعرض على عدسات موثقة. كل مستشار يقول ما يراه من عدسته، أو يقول إن القرار خارجها.</p>
+        <p class="board-counts" id="board-counts">…</p>
+      </section>
+
+      <section class="board-card" aria-labelledby="panel-title">
+        <h2 class="board-card-title" id="panel-title">١. من يجلس؟</h2>
+        <div class="panel-grid" id="panel-grid" role="group" aria-label="اختيار اللجنة"></div>
+        <p class="board-hint" id="panel-hint">التخصص الواحد يجلس وحده افتراضيًا. «الجميع» يدعو كل المقاعد.</p>
+      </section>
+
+      <section class="board-card" aria-labelledby="decision-title">
+        <h2 class="board-card-title" id="decision-title">٢. ما القرار؟</h2>
+        <label class="board-label" for="decision">اكتب القرار بجملة واحدة</label>
+        <textarea id="decision" class="board-input" rows="3" placeholder="مثال: هل أبدأ اختبار ٥٠٠ عبوة الآن أم أنتظر؟"></textarea>
+        <div class="example-row" id="examples"></div>
+        <div class="board-actions">
+          <button class="board-primary" id="run" type="button">اعرض القرار على المجلس</button>
+          <button class="board-ghost" id="download" type="button" disabled>نزّل التقرير PDF</button>
+        </div>
+        <p class="board-status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="board-results" id="results" hidden></section>
+
+      <section class="board-card board-empty" aria-labelledby="board-empty-title">
+        <h2 class="board-card-title" id="board-empty-title">مقاعد خالية</h2>
+        <p class="board-hint">المقعد الذي لا يقوم على مصدر قُرئ يبقى فارغًا ويقول السبب، ولا يُملأ من الذاكرة.</p>
+        <ul class="empty-list" id="board-empty-seats"></ul>
+      </section>
+    </section>
+
+    <section class="app-view" id="view-project" data-view="project" hidden>
+      <div class="project-tabs" id="project-tabs" role="group" aria-label="المشاريع"></div>
+      <div id="project-body"></div>
+    </section>
+  </main>
+
+
+  <script src="/pwa.js" defer></script>
+  <script src="/office.js" defer></script>
+  <script src="/board.js" defer></script>
+  <script src="/app-shell.js" defer></script>
+</body>
+</html>

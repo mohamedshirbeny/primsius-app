@@ -1,0 +1,23 @@
+# Keys and certificates are made on the machine and never committed.
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.jks
+.primsius-certs/
+tls/
+
+# Local runtime data: decisions, research memory, sqlite stores, downloads.
+data/
+*.sqlite
+*.sqlite3
+node_modules/
+
+# Editor and OS noise
+.DS_Store
+*.swp
+*.log
+
+# local scratch
+/tmp/

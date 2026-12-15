@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug/test variant only. This file overrides the release trust model for the
+  debug source set so a self-signed certificate installed on the phone (for
+  example the one printed by Primsius with PRIMSIUS_TLS_CERT) can be used on a
+  lab network. Cleartext stays refused even here.
+
+  The debug APK is non-debuggable and is not a release artifact: do not install
+  it on a phone that pairs with a real host.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

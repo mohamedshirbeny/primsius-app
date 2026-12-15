@@ -1,0 +1,77 @@
+/* The board page keeps the app's paper/teal palette and rounded cards, so it
+   reads as one family with the chat shell rather than a second design. */
+.board-body { background: var(--paper); }
+.board-shell { width: min(1120px, 100%); margin: 0 auto; padding: 22px 16px 56px; display: flex; flex-direction: column; gap: 16px; }
+.board-head { display: flex; flex-direction: column; gap: 10px; padding: 6px 4px 2px; }
+.board-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+.board-brand .brand-mark { width: 39px; height: 39px; border-radius: 14px; display: grid; place-items: center; background: var(--teal); color: #fff; }
+.board-brand .brand-mark svg { width: 22px; height: 22px; }
+.board-lede { margin: 0; color: #5c6a64; font-size: 14px; line-height: 1.85; max-width: 62ch; }
+.board-counts { margin: 0; color: var(--muted); font-size: 12px; }
+.board-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 20px; box-shadow: 0 10px 30px rgba(25, 45, 38, .04); }
+.board-card-title { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--teal); }
+.panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.panel-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 13px; background: #fbfaf5; color: #4c5b55; font-size: 13px; cursor: pointer; text-align: right; transition: .15s ease; }
+.panel-chip:hover { border-color: #cfded6; background: #f5f8f4; }
+.panel-chip[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); font-weight: 600; }
+.panel-chip .chip-count { font-size: 11px; color: #8b968f; background: #f1f0e9; border-radius: 99px; padding: 2px 8px; min-width: 28px; text-align: center; }
+.panel-chip[aria-pressed="true"] .chip-count { background: #fff; color: var(--teal); }
+.board-hint { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.board-label { display: block; margin-bottom: 8px; color: #63706a; font-size: 12px; }
+.board-input { width: 100%; min-height: 92px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fbfaf5; color: var(--ink); font-size: 14px; line-height: 1.9; resize: vertical; }
+.board-input:focus { border-color: #c9dbd1; background: #fff; }
+.example-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.example-chip { border: 1px dashed #d9d6cb; border-radius: 99px; background: transparent; color: #6c7a73; font-size: 12px; padding: 7px 12px; cursor: pointer; }
+.example-chip:hover { border-color: var(--teal); color: var(--teal); }
+.board-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.board-primary { min-height: 44px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--teal); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+.board-primary:hover { background: var(--teal-deep); }
+.board-primary[disabled] { opacity: .55; cursor: progress; }
+.board-ghost { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; color: var(--teal); font-weight: 600; font-size: 13px; cursor: pointer; }
+.board-ghost[disabled] { opacity: .45; cursor: not-allowed; }
+.board-status { margin: 12px 0 0; min-height: 18px; color: var(--muted); font-size: 12px; }
+.board-status.is-error { color: #a74f3e; }
+.board-results { display: flex; flex-direction: column; gap: 14px; }
+.result-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; justify-content: space-between; }
+.result-panel { margin: 0; font-size: 15px; font-weight: 700; color: var(--teal); }
+.result-note { margin: 0; color: var(--muted); font-size: 12px; }
+.result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.seat { border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; background: #fdfcf8; display: flex; flex-direction: column; gap: 8px; }
+.seat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.seat-name { font-weight: 700; font-size: 13px; color: var(--ink); }
+.seat-disc { color: var(--muted); font-size: 11px; }
+.stance { font-size: 11px; font-weight: 700; border-radius: 99px; padding: 3px 9px; white-space: nowrap; }
+.stance-go { background: var(--teal-soft); color: var(--teal); }
+.stance-wait { background: #f7f1df; color: #8a6f24; }
+.stance-no { background: var(--coral-soft); color: #a74f3e; }
+.stance-out { background: #f0efea; color: #7d857f; }
+.seat-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.seat-lines li { font-size: 12.5px; line-height: 1.8; color: #3d4a45; }
+.seat-source { font-size: 11px; color: var(--muted); word-break: break-word; }
+.seat-source a { color: var(--teal); text-decoration: none; border-bottom: 1px dotted #b9cdc3; }
+.matrix { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.matrix th, .matrix td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: right; }
+.matrix th { color: var(--muted); font-weight: 600; font-size: 11px; }
+.matrix tr:last-child td { border-bottom: 0; }
+.settle { display: grid; gap: 6px; }
+.settle-q { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.settle-num { margin: 0; font-size: 13px; color: #4c5b55; }
+.settle-num strong { color: var(--teal); }
+.empty-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.empty-list li { font-size: 12.5px; color: #4c5b55; line-height: 1.8; border-right: 3px solid #e6e3d8; padding-right: 10px; }
+.empty-name { font-weight: 700; color: #6c7a73; }
+@media (max-width: 640px) {
+  .board-shell { padding: 14px 12px 40px; gap: 12px; }
+  .board-card { padding: 14px; border-radius: 17px; }
+  .panel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel-chip { font-size: 12px; padding: 7px 9px; min-height: 46px; }
+  .panel-chip .chip-label { overflow: hidden; text-overflow: ellipsis; }
+  .result-grid { grid-template-columns: 1fr; }
+  .board-primary, .board-ghost { width: 100%; }
+  /* The matrix keeps all three columns on a phone: dropping "على أي شيء" would
+     remove the part that says what the clash is about. It wraps instead. */
+  .matrix { font-size: 11.5px; table-layout: fixed; }
+  .matrix th, .matrix td { padding: 7px 4px; word-break: break-word; }
+  .matrix th:nth-child(1), .matrix td:nth-child(1) { width: 34%; }
+  .matrix th:nth-child(2), .matrix td:nth-child(2) { width: 20%; }
+}

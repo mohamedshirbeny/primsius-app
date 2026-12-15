@@ -1,0 +1,15 @@
+{
+  "_note": "أسعار اختيارية لحساب تكلفة الاستخدام في سجل واجهة API. الملف فارغ افتراضيًا بشكل مقصود: السجل يسجل عدد التوكنز الحقيقي من رد المزود، ويسجل costUsd = null مع costSource = \"unpriced\" بدلًا من تخمين سعر. أضف سعرًا فقط من صفحة أسعار المزود نفسها وسجّل مصدره وتاريخ قراءته.",
+  "_format": {
+    "models": {
+      "<provider>/<model>": {
+        "inputPerMillion": 0.0,
+        "outputPerMillion": 0.0,
+        "currency": "USD",
+        "source": "https://…",
+        "checkedAt": "YYYY-MM-DD"
+      }
+    }
+  },
+  "models": {}
+}
