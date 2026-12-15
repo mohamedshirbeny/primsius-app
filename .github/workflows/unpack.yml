@@ -1,0 +1,24 @@
+name: unpack-source
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/unpack.yml"
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch source
+        run: curl -sSL "https://drive.usercontent.google.com/download?id=1jfs_UUXF5_WqBMWPIZfmI147vP6ppgpc&export=download&confirm=t" -o src.tar.gz
+      - name: Extract and push
+        run: |
+          tar -xzf src.tar.gz
+          rm src.tar.gz
+          git config user.name "primsius-deploy"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Primsius app source"
+          git push
